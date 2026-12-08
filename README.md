@@ -22,8 +22,11 @@ node main.ts
 ```
 
 This writes the formula (996 characters, inside the 1–1000 gate) to
-`/output/entry.txt`. No dependencies, no network, no input files:
-the output is the same on every run.
+`/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt` when set).
+No dependencies, no network, no input files:
+the output is the same on every run. Before writing, the program checks
+the formula against the 1–1000 character gate and refuses to write
+anything outside it (exit 1) instead of shipping an invalid entry.
 
 ## Use it
 

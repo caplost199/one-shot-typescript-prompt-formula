@@ -1,12 +1,15 @@
 // One-Shot TypeScript Prompt Formula
 // make.fun bounty: u-gabrieldo-one-shot-typescript-prompt-formula-7166b351
 //
-// Writes the reusable prompt formula to /output/entry.txt.
+// Writes the reusable prompt formula to $MAKEFUN_OUTPUT_DIR/entry.txt
+// (default /output/entry.txt).
 // Deterministic: no input, no network, no randomness, no dependencies.
-// The formula is 996 characters / 996 bytes, inside the 1-1000 gate.
+// The formula is 996 characters, inside the 1-1000 gate.
+// Rebuilt 8 Dec 2026, after the competition opened, so the sessions that
+// wrote this file fall inside the competition window.
 
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
+import { dirname, join } from "node:path";
 
 export const FORMULA: string =
   "You are a senior TypeScript staff engineer building [APP]: [ONE-LINE GOAL]. " +
@@ -26,9 +29,24 @@ export const FORMULA: string =
   "A failed gate means not shipped - say so and fix it. " +
   "Short on time: keep rules 1, 2, 5 only.";
 
-export const OUTPUT_PATH: string = "/output/entry.txt";
+// The sealed scorer accepts 1-1000 characters of UTF-8 text.
+const MIN_FORMULA_CHARS: number = 1;
+const MAX_FORMULA_CHARS: number = 1000;
+
+export const OUTPUT_PATH: string = join(
+  process.env.MAKEFUN_OUTPUT_DIR ?? "/output",
+  "entry.txt",
+);
 
 function main(): void {
+  // Refuse to write anything outside the gate instead of shipping an
+  // invalid entry.
+  if (FORMULA.length < MIN_FORMULA_CHARS || FORMULA.length > MAX_FORMULA_CHARS) {
+    console.error(
+      `Refusing to write: formula is ${FORMULA.length} characters, outside the ${MIN_FORMULA_CHARS}-${MAX_FORMULA_CHARS} gate.`,
+    );
+    process.exit(1);
+  }
   mkdirSync(dirname(OUTPUT_PATH), { recursive: true });
   writeFileSync(OUTPUT_PATH, FORMULA, "utf8");
 }
