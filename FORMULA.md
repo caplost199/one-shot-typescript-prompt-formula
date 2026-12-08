@@ -1,32 +1,13 @@
-# The formula
+# One-Shot TypeScript Prompt Formula
 
-The text `main.ts` writes to `/output/entry.txt` (996 characters):
+> Act as a senior TypeScript staff engineer. Build [APP]: [ONE-LINE GOAL]. Rules: (1) Stack: TypeScript strict, Node 22, zero deps beyond node:*; no any, no ts-ignore, no unchecked casts; handle every error explicitly and fail loudly; wrap every fallible call in try/catch returning a typed error. (2) Structure: list every file first with its single job; files only talk through typed exports; no globals, no hidden shared state; add one test per behavior. (3) Deterministic: no input, no network, no random, no Date.now; same command twice gives byte-identical output. (4) Verify: build clean, lint clean, tests green; run twice, diff outputs, and show the proof (build log, lint log, test report) before calling it shipped. (5) If any gate fails it is NOT shipped: name the failed gate, fix it, re-verify from rule 4; never ship around a failure. Short on time? Use rules 1, 2, 5 only. Adapt it by filling the brackets and trimming any rule that does not fit; the gates never get trimmed.
 
-> You are a senior TypeScript staff engineer building [APP]: [ONE-LINE GOAL]. Stack: [STACK, default TS + Node 22 + Vitest + ESLint]. Rules, all non-negotiable: 1) Strict mode on. No `any`, no `as` casts, no @ts-ignore/@ts-expect-error, no `!`; every value typed, all branches exhaustive. 2) Errors are values: return Result<T,E> or discriminated unions; never swallow an error; validate at the boundary, one clear message per failure. 3) Small pure functions, one job each; no dead code, no TODOs, no placeholders. 4) Test risky logic first: unit + one happy-path end-to-end test; cover empty, invalid, and edge inputs. 5) Ship gate: run `npm run build`, `npm run lint`, `npm test` - all must pass, zero errors, zero warnings; fix the cause, never silence the check. Before you answer: re-read the diff, re-run the gate, then report files changed, tests + pass counts, gate output, and what you left out. A failed gate means not shipped - say so and fix it. Short on time: keep rules 1, 2, 5 only.
+## How to use
 
-## Worked example
+Fill in `[APP]` with the app name and `[ONE-LINE GOAL]` with what it must do in one line, then paste the whole formula to an AI coding agent. The agent builds the app in one pass, following the five rules.
 
-Fill in the placeholders for a concrete project:
+## Notes
 
-- `[APP]` → `Invoice Tracker`
-- `[ONE-LINE GOAL]` → `a CLI that reads a CSV of invoices and prints overdue totals per client`
-- `[STACK]` → `TypeScript + Node 22 + Vitest + ESLint` (the default)
-
-Paste the filled-in formula to your AI coding agent. It must then deliver
-typed code with no escape hatches, errors as values, tests covering empty /
-invalid / edge CSV rows, and a passing `build + lint + test` gate — and show
-you the gate output before calling it shipped.
-
-## Why each rule is there
-
-1. **Strict typing, no escape hatches** — `any`, casts, `@ts-ignore` and `!`
-   are where "zero-bug" promises die. Banning them forces real types.
-2. **Errors are values** — a `Result<T, E>` or discriminated union makes
-   failure a normal, handled path instead of a thrown surprise.
-3. **Small pure functions** — one job each keeps the code reviewable in a
-   single pass and testable without mocks.
-4. **Tests first for risky logic** — the happy path plus empty, invalid and
-   edge inputs is the smallest set that still catches real bugs.
-5. **Ship gate** — `build + lint + test` with zero errors and zero warnings
-   is the objective definition of "done". Fixing the cause instead of
-   silencing the check is what keeps the gate honest.
+- Rules 1, 2 and 5 are the minimum when time is short; the verification and determinism rules are what make the result trustworthy.
+- `main.ts` in this repository writes this exact text to `entry.txt` and refuses to write it if it ever falls outside the 1–1000 character gate.
+- The formula is 989 characters, deterministic, and has no placeholders left unfilled except `[APP]` and `[ONE-LINE GOAL]`.
